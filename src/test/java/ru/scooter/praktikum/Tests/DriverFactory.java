@@ -1,5 +1,5 @@
-package YandexScooterTest;
-
+package ru.scooter.praktikum.Tests;
+import ru.scooter.praktikum.POM.MainPage;
 import org.junit.rules.ExternalResource;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -9,6 +9,9 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 
 public class DriverFactory extends ExternalResource {
     private static WebDriver driver;
+    MainPage mainpage = new MainPage(driver);
+
+
     public WebDriver getDriver() {
         return driver;
     }
@@ -25,7 +28,7 @@ public class DriverFactory extends ExternalResource {
         options.addArguments("--no-sandbox","--headless","--disable-dev-shm-usage");
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
-        driver.get("https://qa-scooter.praktikum-services.ru/");
+        driver.get(mainpage.url);
 
     }
 
@@ -40,7 +43,7 @@ public class DriverFactory extends ExternalResource {
 
         driver = new FirefoxDriver(options);
         driver.manage().window().maximize();
-        driver.get("https://qa-scooter.praktikum-services.ru/");
+        driver.get(mainpage.url);
     }
 
     @Override

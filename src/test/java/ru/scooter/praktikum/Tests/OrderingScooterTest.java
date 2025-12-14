@@ -1,9 +1,9 @@
-package YandexScooterTest;
-import YandexScooter.POM.OrderPage;
+package ru.scooter.praktikum.Tests;
+import ru.scooter.praktikum.POM.OrderPage;
 import org.junit.*;
 import org.openqa.selenium.WebDriver;
 
-public class orderingScooterTest {
+public class OrderingScooterTest {
 
     @Rule
     public DriverFactory factory = new DriverFactory();

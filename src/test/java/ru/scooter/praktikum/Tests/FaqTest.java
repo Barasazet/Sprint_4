@@ -1,5 +1,5 @@
-package YandexScooterTest;
-import YandexScooter.POM.MainPage;
+package ru.scooter.praktikum.Tests;
+import ru.scooter.praktikum.POM.MainPage;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebDriver;
 
 @RunWith(Parameterized.class)
 
-public class faqTest {
+public class FaqTest {
 
     @Rule
     public DriverFactory factory = new DriverFactory();
@@ -17,12 +17,12 @@ public class faqTest {
     private final String faqAnswer;
 
 
-    public faqTest(int index, String faqAnswer) {
+    public FaqTest(int index, String faqAnswer) {
         this.index = index;
         this.faqAnswer = faqAnswer;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: id_Вопроса:{0} ответ_На_Вопрос:{1}")
     public static Object[] getTestData() {
         return new Object[][]{
                 {0, "Сутки — 400 рублей. Оплата курьеру — наличными или картой."},

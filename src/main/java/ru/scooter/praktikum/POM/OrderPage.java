@@ -1,4 +1,4 @@
-package YandexScooter.POM;
+package ru.scooter.praktikum.POM;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
